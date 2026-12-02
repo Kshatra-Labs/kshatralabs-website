@@ -52,6 +52,7 @@ This document serves as the persistent memory storage for critical architectural
 ---
 
 ## 3. Active Technical Notes for AI Agents
+* **December 2026 website refresh**. The new public pages and assets live in `public/`. The build regenerates the shared navigation and footer with `scripts/render-site.mjs`. `next.config.ts` routes visitors to the new pages alongside existing Next.js pages for legal documents and the careers listing. The previous production source is tagged `pre-redesign-2026-12-02`.
 * **Tailwind v4 Configuration**: Remember that Tailwind v4 (`@tailwindcss/postcss`) is configured via `app/globals.css` (`@import "tailwindcss"; @import "tw-animate-css"; @import "shadcn/tailwind.css"; @theme inline { ... }`). Do not look for or create a legacy `tailwind.config.js` file unless adding custom PostCSS/Tailwind plugins requires it.
 * **Global Revalidation**: `export const revalidate = 0;` in `app/layout.tsx` disables static caching globally to ensure fresh asset delivery.
 * **Updating Memory**: Always append new architectural decisions, feature additions, or user feedback entries to this document before completing major tasks.

@@ -33,7 +33,33 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/about/company',
+        destination: '/about.html',
+        permanent: false,
+      },
+      {
+        source: '/about/team',
+        destination: '/team.html',
+        permanent: false,
+      },
+      {
+        source: '/products/hawk',
+        destination: '/hawk.html',
+        permanent: false,
+      },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/index.html' },
+        { source: '/about', destination: '/about.html' },
+        { source: '/products', destination: '/products.html' },
+        { source: '/careers', destination: '/careers.html' },
+        { source: '/contact-us', destination: '/contact-us.html' },
+      ],
+    };
   },
 };
 

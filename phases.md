@@ -23,6 +23,7 @@ This document tracks the phased development lifecycle, current progress, and str
 
 ## 🟡 Phase 2: Performance Tuning, Mobile Optimization & Code Refactoring (ACTIVE / CURRENT)
 * **Status**: Active (`In Progress`)
+* **December 2026 website refresh**. Add the new public site to the existing Vercel project and preserve the previous production source under `pre-redesign-2026-12-02`.
 * **Objectives**:
   * **3D & WebGL Optimization**:
     * Optimize Spline and Three.js canvas loading (`SplineScene`, `ThreeRobot`, `SmartScene`) to ensure rapid Time-to-Interactive (TTI) and consistent `60 FPS` rendering.
