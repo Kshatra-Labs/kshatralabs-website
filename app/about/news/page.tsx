@@ -271,7 +271,7 @@ export default function NewsPage() {
                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 pb-32">
                               {newsPosts.map((post, idx) => {
                                    return (
-                                        <motion.div
+                                        <motion.article
                                              key={post.id}
                                              initial={{ opacity: 0, y: 20 }}
                                              whileInView={{ opacity: 1, y: 0 }}
@@ -286,7 +286,8 @@ export default function NewsPage() {
                                                             <div className="relative w-full aspect-video">
                                                                  <iframe 
                                                                       src={`https://www.youtube.com/embed/${post.youtubeId}?rel=0`} 
-                                                                      title="YouTube video player" 
+                                                                      title={`Video: ${post.title}`}
+                                                                      loading="lazy"
                                                                       frameBorder="0" 
                                                                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                                                       allowFullScreen
@@ -297,6 +298,8 @@ export default function NewsPage() {
                                                             <div className="relative w-full h-[450px] bg-white flex items-center overflow-hidden">
                                                                  <iframe 
                                                                       src={`https://www.instagram.com/p/${post.instagramId}/embed`} 
+                                                                      title={`Instagram post: ${post.title}`}
+                                                                      loading="lazy"
                                                                       height="450" 
                                                                       frameBorder="0" 
                                                                       scrolling="no"
@@ -321,13 +324,13 @@ export default function NewsPage() {
 
                                              {/* Bottom Section */}
                                              <div className="bottom-section">
-                                                  <h3 className="text-[21px] font-bold text-white tracking-wide mb-3 leading-snug group-hover:text-[#50f6ff] transition-colors" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+                                                  <h2 className="text-[21px] font-bold text-white tracking-wide mb-3 leading-snug group-hover:text-[#50f6ff] transition-colors" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
                                                        {post.url ? (
                                                             <a href={post.url} target="_blank" rel="noopener noreferrer">{post.title}</a>
                                                        ) : (
                                                             post.title
                                                        )}
-                                                  </h3>
+                                                  </h2>
                                                   
                                                   {post.description && (
                                                        <p className="text-[#aadef3] opacity-80 font-light leading-relaxed mb-4 text-[15px] flex-1">
@@ -360,7 +363,7 @@ export default function NewsPage() {
                                                        </div>
                                                   )}
                                              </div>
-                                        </motion.div>
+                                        </motion.article>
                                    )
                               })}
                          </div>

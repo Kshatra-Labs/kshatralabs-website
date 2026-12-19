@@ -221,7 +221,7 @@ export default function TermsOfServicePage() {
             </p>
             <p>
               These Terms govern website use only and are separate from the{' '}
-              <span className="text-white font-medium">Privacy Policy</span>, which governs
+              <a href="/privacy-policy" className="text-white font-medium underline underline-offset-4 hover:text-neutral-300">Privacy Policy</a>, which governs
               product transactions and data practices.
             </p>
           </motion.div>
