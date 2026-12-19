@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title: "Kshatra Labs | Autonomous Systems",
   description: "Engineering AI-native robotic systems for national security.",
   icons: {
-    icon: "/logo2.png",
+    icon: "/favicon.svg",
   },
 };
 

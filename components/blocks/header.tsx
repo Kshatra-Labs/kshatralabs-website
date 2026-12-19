@@ -22,18 +22,18 @@ const menuItems: NavItem[] = [
      { name: 'Home', href: '/' },
      {
           name: 'About',
-          href: '/about/company',
+          href: '/about.html',
           megaMenuColumns: [
                {
                     title: 'COMPANY',
                     items: [
-                         { name: 'Company', href: '/about/company', desc: 'Discover our founding mission, vision for the future, and core focus on defense innovation.' }
+                         { name: 'Company', href: '/about.html', desc: 'Discover our founding mission, vision for the future, and core focus on defense innovation.' }
                     ]
                },
                {
                     title: 'TEAM',
                     items: [
-                         { name: 'Team', href: '/about/team', desc: 'Meet the leadership team and world-class engineers behind our autonomous systems.' }
+                         { name: 'Team', href: '/team.html', desc: 'Meet the leadership team and world-class engineers behind our autonomous systems.' }
                     ]
                },
                {
@@ -79,7 +79,7 @@ const menuItems: NavItem[] = [
           ]
      },
      { name: 'Careers', href: '/careers' },
-     { name: 'Contact Us', href: '/contact-us' },
+     { name: 'Contact Us', href: '/contact-us.html' },
 ]
 
 export function Header() {

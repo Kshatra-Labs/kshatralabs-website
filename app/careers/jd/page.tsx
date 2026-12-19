@@ -3,6 +3,9 @@ import { Header } from '@/components/blocks/header'
 import FooterSection from '@/components/blocks/footer-section'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata('/careers/jd')
 
 export default function JobDescriptionsPage() {
      return (
@@ -24,6 +27,10 @@ export default function JobDescriptionsPage() {
                          <div className="space-y-4 text-[21px] text-neutral-300 font-light leading-relaxed">
                               <p>
                                    <strong className="text-white font-bold">Kshatra Labs</strong> is building the next generation of autonomous robotic systems across air, land, sea, and space. Starting with our flagship product: an AI-powered autonomous aerial interceptor designed for modern counter-UAS threats. Your role directly contributes to our mission of building intelligent machines that can sense, reason, and act autonomously in dynamic, high stakes environments.
+                              </p>
+                              <p>
+                                   For help with the application form, email{' '}
+                                   <a className="underline" href="mailto:careers@kshatralabs.in">careers@kshatralabs.in</a>.
                               </p>
                          </div>
                     </div>

@@ -346,7 +346,7 @@ export default function PrivacyPolicyPage() {
                 <P>
                   This Privacy Policy explains how Kshatra Labs collects, uses, discloses, retains,
                   and otherwise processes personal information when you visit or use{' '}
-                  <A href="https://kshatralabs.in">kshatralabs.in</A> (the &ldquo;Site&rdquo;),
+                  <A href="/">kshatralabs.in</A> (the &ldquo;Site&rdquo;),
                   make a purchase, interact with customer or technical support, submit a warranty or
                   RMA request, subscribe to communications, or otherwise engage with us
                   (collectively, the &ldquo;Services&rdquo;).

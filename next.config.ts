@@ -29,20 +29,20 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/contact',
-        destination: '/',
+        source: '/:path*',
+        has: [{ type: 'host', value: 'kshatralabs-website\\.vercel\\.app' }],
+        destination: 'https://www.kshatralabs.in/:path*',
         permanent: true,
       },
-      {
-        source: '/about/company',
-        destination: '/about.html',
-        permanent: false,
-      },
-      {
-        source: '/about/team',
-        destination: '/team.html',
-        permanent: false,
-      },
+      ...[
+        ['/index.html', '/'],
+        ['/about', '/about.html'],
+        ['/about/company', '/about.html'],
+        ['/about/team', '/team.html'],
+        ['/careers.html', '/careers'],
+        ['/contact-us', '/contact-us.html'],
+        ['/contact', '/contact-us.html'],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
       {
         source: '/products/hawk',
         destination: '/hawk.html',
@@ -54,10 +54,8 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: '/', destination: '/index.html' },
-        { source: '/about', destination: '/about.html' },
         { source: '/products', destination: '/products.html' },
         { source: '/careers', destination: '/careers.html' },
-        { source: '/contact-us', destination: '/contact-us.html' },
       ],
     };
   },

@@ -1,11 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { siteOrigin, staticSearchPages } from '../lib/site-search.mjs';
 
 const directory = new URL('../public/', import.meta.url);
 const navigation = [
-  ['Home', './', 'home'],
+  ['Home', '/', 'home'],
   ['Products', './products.html', 'products'],
-  ['Careers', './careers.html', 'careers'],
-  ['Contact Us', './contact-us.html', 'contact'],
+  ['Careers', staticSearchPages['careers.html'].path, 'careers'],
+  ['Contact Us', staticSearchPages['contact-us.html'].path, 'contact'],
 ];
 
 const pages = {
@@ -22,14 +23,20 @@ const pages = {
 };
 
 const aboutPages = [
-  ['Company', './about.html', 'about'],
+  ['Company', staticSearchPages['about.html'].path, 'about'],
   ['Mission &amp; Vision', './about-mission.html', 'about-mission'],
   ['Technology', './about-technology.html', 'about-technology'],
   ['Team', './team.html', 'team'],
   ['Partners', './about-partners.html', 'about-partners'],
 ];
 
-const brand = '<a class="brand" href="./" aria-label="Kshatra Labs home"><img src="./assets/logo.svg" alt="Kshatra Labs" width="229" height="31" /></a>';
+const brand = '<a class="brand" href="/" aria-label="Kshatra Labs home"><img src="/assets/logo.svg" alt="Kshatra Labs" width="229" height="31" /></a>';
+
+const socialProfiles = [
+  ['LinkedIn', 'https://www.linkedin.com/company/kshatra-labs/'],
+  ['Instagram', 'https://www.instagram.com/kshatralabs'],
+  ['X', 'https://x.com/KshatraLabs'],
+];
 
 function renderLink([label, url, key], current) {
   return `<a href="${url}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -88,22 +95,20 @@ const footer = `  <footer class="site-footer">
       </nav>
       <nav class="footer-links" data-reveal aria-label="Company">
         <p>Company</p>
-        <a href="./about.html">About Us</a>
+        <a href="${staticSearchPages['about.html'].path}">About Us</a>
         <a href="./team.html">Team</a>
-        <a href="./contact-us.html">Contact Us</a>
+        <a href="${staticSearchPages['contact-us.html'].path}">Contact Us</a>
       </nav>
       <nav class="footer-links" data-reveal aria-label="Resources">
         <p>Resources</p>
-        <a href="./careers.html">Careers</a>
-        <a href="https://www.kshatralabs.in/terms-of-service">Terms of Service</a>
-        <a href="https://www.kshatralabs.in/privacy-policy">Privacy Policy</a>
+        <a href="/careers">Careers</a>
+        <a href="/about/news">Company News</a>
+        <a href="/terms-of-service">Terms of Service</a>
+        <a href="/privacy-policy">Privacy Policy</a>
       </nav>
     </div>
     <nav class="footer-social" data-reveal aria-label="Social media">
-      <a href="https://in.linkedin.com/company/kshatra-labs">LinkedIn</a>
-      <a href="https://www.instagram.com/kshatralabs">Instagram</a>
-      <a href="https://www.youtube.com/@KshatraLabs">YouTube</a>
-      <a href="https://x.com/KshatraLabs">X</a>
+      ${socialProfiles.map(([label, url]) => `<a href="${url}">${label}</a>`).join('\n      ')}
     </nav>
   </footer>`;
 
@@ -116,10 +121,64 @@ function renderBlock(html, name, content) {
   return `${html.slice(0, first)}${start}\n${content}\n  ${html.slice(last)}`;
 }
 
+function escapeHtml(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function searchHead({ path, title, description }) {
+  const url = new URL(path, siteOrigin).href;
+  const tags = [
+    `  <title>${escapeHtml(title)}</title>`,
+    `  <meta name="description" content="${escapeHtml(description)}" />`,
+    `  <link rel="canonical" href="${url}" />`,
+    '  <meta property="og:type" content="website" />',
+    '  <meta property="og:site_name" content="Kshatra Labs" />',
+    '  <meta property="og:locale" content="en_IN" />',
+    `  <meta property="og:title" content="${escapeHtml(title)}" />`,
+    `  <meta property="og:description" content="${escapeHtml(description)}" />`,
+    `  <meta property="og:url" content="${url}" />`,
+    '  <meta name="twitter:card" content="summary" />',
+  ];
+
+  if (path === '/') {
+    const organizationId = `${url}#organization`;
+    const data = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': organizationId,
+          name: 'Kshatra Labs',
+          url,
+          logo: `${siteOrigin}/logo2.png`,
+          description: 'Kshatra Labs works in robotics and autonomous systems in Bengaluru, India.',
+          foundingDate: '2025',
+          email: 'contact@kshatralabs.in',
+          telephone: '+919730458528',
+          address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+          sameAs: socialProfiles.map(([, profile]) => profile),
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${url}#website`,
+          name: 'Kshatra Labs',
+          url,
+          publisher: { '@id': organizationId },
+          inLanguage: 'en-IN',
+        },
+      ],
+    };
+    tags.push(`  <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`);
+  }
+  return tags.join('\n');
+}
+
 await Promise.all(Object.entries(pages).map(async ([filename, current]) => {
   const path = new URL(filename, directory);
   const original = await readFile(path, 'utf8');
   let html = renderBlock(renderBlock(original, 'header', header(current)), 'footer', footer);
+  const search = staticSearchPages[filename];
+  if (search) html = renderBlock(html, 'search', searchHead(search));
   if (html.includes('<!-- site:about -->')) {
     const links = aboutPages.map(page => renderLink(page, current)).join('\n      ');
     html = renderBlock(html, 'about', `    <nav class="about-section-nav" aria-label="About Kshatra Labs">
