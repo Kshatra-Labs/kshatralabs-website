@@ -181,8 +181,9 @@ const newsPosts = [
      {
           id: 'instagram-may-21',
           date: 'May 21, 2026',
+          dateTime: '2026-05-21',
           title: 'Featured by iTIC Incubator @ IITH',
-          description: 'Kshatra Labs was recently highlighted in a post by iTIC Incubator, the Technology Business Incubator at IIT Hyderabad. iTIC is dedicated to creating a supportive and nourishing environment for entrepreneurs.',
+          description: 'Kshatra Labs reported a feature by iTIC Incubator, the Technology Business Incubator at IIT Hyderabad, on May 21, 2026.',
           url: 'https://www.instagram.com/p/DYoX9TLmB4i/',
           instagramId: 'DYoX9TLmB4i',
           linkText: 'View on Instagram'
@@ -190,8 +191,9 @@ const newsPosts = [
      {
           id: 'youtube-update-latest',
           date: 'April 2026',
+          dateTime: '2026-04',
           title: 'CEO Rishav Mishra on Metaverse Entangled',
-          description: 'Our CEO, Rishav Mishra, recently sat down with the Metaverse Entangled podcast to discuss the Future of Warfare and the strategic vision of Kshatra Labs.',
+          description: 'CEO Rishav Dev Mishra joined the Metaverse Entangled podcast in April 2026 to discuss the company and its outlook.',
           url: 'https://www.youtube.com/watch?v=_nyVrkTdDEc',
           youtubeId: '_nyVrkTdDEc',
           linkText: 'Watch on YouTube'
@@ -199,8 +201,9 @@ const newsPosts = [
      {
           id: 'upstart-finale',
           date: 'January 28, 2026',
+          dateTime: '2026-01-28',
           title: '1st Runner Up at UPSTART Finale, IIT Kanpur',
-          description: 'From bold ideas to breakthrough execution — Kshatra Labs proudly secured the 1st Runner Up position at the UPSTART Finale organized by E-Cell IIT Kanpur.',
+          description: 'Kshatra Labs reported placing first runner-up at the UPSTART Finale organised by E-Cell, IIT Kanpur.',
           url: 'https://www.instagram.com/p/DUDgw1nDKNO/',
           imageUrl: '/insta1.png',
           linkText: 'View on Instagram'
@@ -208,11 +211,12 @@ const newsPosts = [
      {
           id: 'campus-fund-event',
           date: 'December 10, 2025',
+          dateTime: '2025-12-10',
           title: 'AWS IDFC FIRST Campus Fund Grand Challenge 2025 - Finale',
-          description: 'To be selected among the top 13 student-led startups out of nearly 1,500 applications across India and abroad is a huge privilege. The Grand Finale was held in Mumbai on December 10, 2025. Deeply humbled to be included in such a talented group. This milestone was also featured in a press release by Business Wire India via New Delhi Times.',
+          description: 'Campus Fund listed Kshatra Labs among the 13 finalists at the Grand Challenge 2025. The company reported that the finale took place in Mumbai on December 10, 2025.',
           youtubeId: 'iUGGd9Oqh8Y',
           links: [
-               { url: 'https://www.linkedin.com/posts/kshatra-labs_aws-idfc-first-campus-fund-grand-challenge-activity-7421378877232680961-hYb6?utm_source=li_share&utm_content=feedcontent&utm_medium=g_dt_web&utm_campaign=copy', text: 'Read on LinkedIn' },
+               { url: 'https://www.linkedin.com/posts/kshatra-labs_aws-idfc-first-campus-fund-grand-challenge-activity-7421378877232680961-hYb6', text: 'Read the finalists announcement' },
                { url: 'https://www.newdelhitimes.com/business-wire-india/?for=N&Value=2vJH%2FRVR1WX51jjDS6%2B27ghz6QByAyRrrwhFNaSCQWGRgwhg6jKnWuZoJgI%3D', text: 'Read Press Release' }
           ]
      }
@@ -342,7 +346,7 @@ export default function NewsPage() {
                                                        <div className="date-tag">
                                                             <span className="date-tag-lg">
                                                                  <span className="date-tag-sl" />
-                                                                 <span className="date-tag-text">{post.date || 'Latest'}</span>
+                                                                 <time className="date-tag-text" dateTime={post.dateTime}>{post.date}</time>
                                                             </span>
                                                        </div>
                                                   </div>

@@ -175,6 +175,9 @@
 }
 .subpage-row p, .site-card p { margin: 0; }
 .subpage-row p + p, .site-card p + p { margin-top: 12px; }
+.company-facts { display: grid; gap: 16px; margin: 0; }
+.company-facts dt { color: var(--ink); font-weight: 500; }
+.company-facts dd { margin: 4px 0 0; }
 .subpage-row .button, .site-card .button { margin-top: 22px; }
 .site-card-grid {
   display: grid;
